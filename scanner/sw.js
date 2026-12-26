@@ -1,7 +1,7 @@
 // The build injects the list of files. Only exact matches are served from cache.
 const prefix = 'toolkit-scanner:' + self.registration.scope + ':'
-const version = prefix + 1798279357140
-const files = ["index.html","document.svg","scan.svg","icon-192.png","icon-512.png","manifest.webmanifest","assets/index-Ce-z5JKV.js","assets/index-IXerpFSj.css","assets/process-BzOwEYI6.js","assets/scan.worker-CYi_zf3F.js","assets/src-CaDDWokW.js"].map((file) => new URL(file, self.registration.scope).href)
+const version = prefix + 1798280000091
+const files = ["index.html","document.svg","scan.svg","icon-192.png","icon-512.png","manifest.webmanifest","assets/index-B9s0OUd5.js","assets/index-Cm3z_H8y.css","assets/process-iJaXVifJ.js","assets/scan.worker-CYi_zf3F.js","assets/src-Cn5X47R4.js"].map((file) => new URL(file, self.registration.scope).href)
 const home = new URL('index.html', self.registration.scope).href
 
 self.addEventListener('install', (event) => {

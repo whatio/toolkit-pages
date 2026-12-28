@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>轻密使用指南 · 本地密码库与云盘同步</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f4ef;
+        --paper: #fcfbf8;
+        --line: #e1dcd2;
+        --ink: #1c1a17;
+        --muted: #645e55;
+        --accent: #424ec1;
+        --wash: #ebecfb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0d12;
+          --paper: #161922;
+          --line: #303646;
+          --ink: #f2f4f8;
+          --muted: #b4bcd0;
+          --accent: #a7afff;
+          --wash: #252a43;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 20px;
+      }
+      body {
+        margin: auto;
+        max-width: 1140px;
+        padding: 0 5vw 64px;
+        font:
+          15px/1.85 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          'Microsoft YaHei',
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        overflow-wrap: anywhere;
+      }
+      header {
+        padding: 26px 0;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      header b,
+      .tag {
+        font-weight: 650;
+        color: var(--accent);
+        letter-spacing: 1.8px;
+        font-size: 11px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 5vw;
+        margin-top: 40px;
+      }
+      nav {
+        position: sticky;
+        top: 26px;
+        align-self: start;
+        font-size: 13px;
+      }
+      nav a {
+        padding: 5px 0;
+        display: block;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      nav b {
+        display: block;
+        margin: 15px 0 6px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.45;
+      }
+      h1 {
+        font-size: 36px;
+        margin: 5px 0 18px;
+      }
+      h2 {
+        font-size: 22px;
+        margin: 40px 0 14px;
+        border-top: 1px solid var(--line);
+        padding-top: 26px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 24px 0 6px;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      p,
+      ul,
+      ol {
+        margin: 10px 0;
+      }
+      ol,
+      ul {
+        padding-left: 1.45em;
+      }
+      li {
+        padding-left: 5px;
+        margin-bottom: 7px;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .note,
+      pre {
+        border: 1px solid var(--line);
+        background: var(--paper);
+        padding: 15px 18px;
+        border-radius: 10px;
+        margin: 16px 0;
+      }
+      .note {
+        border-left: 3px solid var(--accent);
+      }
+      pre {
+        white-space: pre-wrap;
+        font:
+          13px/1.8 Consolas,
+          monospace;
+      }
+      code {
+        padding: 2px 4px;
+        background: var(--wash);
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 13px;
+        width: 100%;
+        table-layout: fixed;
+      }
+      td,
+      th {
+        border: 1px solid var(--line);
+        padding: 9px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--paper);
+      }
+      th:first-child {
+        width: 19%;
+      }
+      td {
+        font-family: Consolas, monospace;
+      }
+      td:first-child {
+        font-family: inherit;
+      }
+      .end {
+        display: block;
+        margin-top: 30px;
+      }
+      @media (max-width: 780px) {
+        .layout {
+          display: block;
+          margin-top: 14px;
+        }
+        nav {
+          position: static;
+          padding-bottom: 22px;
+          border-bottom: 1px solid var(--line);
+          margin-bottom: 24px;
+        }
+        nav a {
+          display: inline-block;
+          padding-right: 13px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+        td,
+        th {
+          padding: 6px;
+          font-size: 12px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+          color: black;
+          padding: 0;
+          font-size: 11pt;
+        }
+        .layout {
+          display: block;
+          margin: 0;
+        }
+        nav,
+        .end {
+          display: none;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+        li,
+        pre,
+        .note,
+        table {
+          break-inside: avoid;
+        }
+        a {
+          color: inherit;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header><b>TOOLKIT / VAULT</b><span>轻密 · 使用指南</span></header>
+    <div class="layout">
+      <nav aria-label="目录">
+        <b>使用密码库</b>
+        <a href="#start">01　首次使用</a>
+        <a href="#records">02　管理账号与密码</a>
+        <a href="#sync">03　连接云盘与换机</a>
+        <a href="#recover">04　冲突与备份</a>
+        <b>站点维护者</b>
+        <a href="#prepare">05　准备授权地址</a>
+        <a href="#microsoft">06　申请 OneDrive</a>
+        <a href="#google">07　申请 Google Drive</a>
+        <a href="#deploy">08　配置与验收</a>
+        <a href="#help">09　常见问题</a>
+      </nav>
+      <main>
+        <div class="tag">USER GUIDE</div>
+        <h1>轻密使用指南</h1>
+        <p>
+          <strong>只想保存密码？</strong
+          >直接创建本机密码库，无需注册或登录。想在手机和电脑间同步，站点配置好后点击「连接账号」，用自己的网盘账号授权即可。只有搭建或维护轻密站点的人需要申请
+          OAuth 客户端 ID。
+        </p>
+        <div class="note">
+          <strong>已经有密码库？</strong>在新设备上先选「云盘恢复」或「导入
+          KDBX」。创建新库会生成独立的库标识，即使主密码相同，也无法与旧库自动合并。
+        </div>
+        <h2 id="start">01　首次使用</h2>
+        <ol>
+          <li>在可信的设备和站点打开轻密。首次打开时保持联网。生产版完成应用缓存后可离线使用本机库。</li>
+          <li>
+            新建时，输入并确认至少 12
+            个字符的主密码，点击「创建密码库」。选用独有的长密码，妥善保存。<strong
+              >轻密无法找回主密码，网盘账号也无法替代它。</strong
+            >
+          </li>
+          <li>
+            已有加密文件时，选「导入 KDBX」，选择文件并输入原主密码。支持 16 MiB 以内、使用单一主密码与
+            Argon2 的 KDBX 4 文件。请先保留原件。暂不支持密钥文件、AES-KDF 或 KDBX 3。
+          </li>
+          <li>
+            点击「备份」，将加密的
+            <code>.kdbx</code> 文件另存到安全位置。建议先用测试记录演练恢复，再存放重要信息。
+          </li>
+        </ol>
+        <p>
+          同一浏览器配置文件、同一来源保存一个本机库。不同浏览器、隐私窗口、域名和端口使用不同的存储空间。清理站点数据可能删除本机库。请先备份，再变更环境。
+        </p>
+        <h2 id="records">02　管理账号与密码</h2>
+        <p>
+          点击「添加记录」，填写标题、账号、密码、网址和备注，再点「保存记录」。搜索支持标题、账号和网址。手机上点选记录进入详情，用左箭头返回列表。
+        </p>
+        <p>
+          点击密码栏的骰子，拖动滑杆或点加减按钮调整长度。刷新图标会换一个候选密码，点「使用密码」才会填入表单。更改记录不会修改第三方网站的实际登录密码。
+        </p>
+        <ul>
+          <li>
+            <strong>随机</strong>　8 至 64 个字符，默认 24
+            个。可开关符号、数字、大写字母和排除易混淆字符。
+          </li>
+          <li><strong>易记</strong>　4 至 10 个英文单词，可使用短横线、句点或空格分隔。</li>
+          <li><strong>PIN 码</strong>　4 至 12 位数字，保留开头的零。</li>
+        </ul>
+        <p>
+          眼睛图标控制密码显示，复制后留意系统剪贴板历史。离开设备前点「锁定」。闲置 5
+          分钟会自动锁定，未保存的表单内容将丢失。右上角的外观菜单可选择浅色、深色或跟随系统。
+        </p>
+        <h2 id="sync">03　连接云盘与换机</h2>
+        <ol>
+          <li>
+            <strong>在已有数据的设备上</strong>先备份。打开「云盘同步」，选择 OneDrive 或 Google
+            Drive，点击「连接账号」。允许授权弹窗。Google 授权页还需要点击「使用 Google
+            账号继续」。确认应用名称和账号后同意授权。
+          </li>
+          <li>
+            如需双云盘，再连接另一个提供方。连接会把同一密码库的加密快照同步到所选账号。查看每个云盘的状态，确认没有错误后再换设备。
+          </li>
+          <li>
+            <strong>在新设备上</strong
+            >打开同一站点，点击「云盘恢复」，使用相同的云盘账号和应用注册。连接后输入原主密码，核对记录。若需要双云盘，再从「云盘同步」连接第二个。
+          </li>
+        </ol>
+        <p>
+          解锁、保存、恢复网络及返回前台时会尝试同步，前台空闲时每 90
+          秒检查一次。编辑和比对期间暂停定时同步。离线修改先保存在本机，联网后可点「立即同步」。关闭页面或锁定后不继续后台同步。
+        </p>
+        <p>
+          OneDrive 使用应用专属文件夹，Google Drive
+          使用隐藏的应用数据目录。轻密只自动识别自己命名的快照，任意上传的 KDBX 文件请用「导入
+          KDBX」。断开连接会清除本机授权缓存，保留云端文件。要撤销平台授权，请在对应账号的授权管理中操作。
+        </p>
+        <h2 id="recover">04　冲突与备份</h2>
+        <p>
+          电脑和手机分别离线修改时，可能出现多个版本。轻密检测到分叉会暂停自动合并。打开「比对版本」，先下载各来源的快照，再按记录核对来源、修改时间和变化字段。密码默认隐藏，需要时勾选「显示密码及自定义字段」。
+        </p>
+        <p>
+          每条差异选择一个版本，尤其留意「已删除或尚未添加」的选项。点「合并并同步」，等待所有已连接的云盘完成同步。分组、附件和历史不会单独逐项比对。
+        </p>
+        <div class="note">
+          每个快照都可能包含旧密码或已删除记录，云盘占用会随版本增加。请定期独立备份。验证备份时，在新的浏览器配置文件中导入并核对记录，保留原设备上的密码库。
+        </div>
+        <h2 id="prepare">05　站点维护者先准备授权地址</h2>
+        <p>
+          以下步骤每个提供方由站点维护者完成一次。先打开目标站点的「云盘同步」或「云盘恢复」，展开「高级设置」，复制当前环境的地址。微软需要完整回调路径，Google
+          仅填写协议、主机和端口。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>环境</th>
+              <th>OneDrive · SPA 回调地址</th>
+              <th>Google · JavaScript 来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>开发</td>
+              <td>http://localhost:5174/auth.html</td>
+              <td>http://localhost:5174</td>
+            </tr>
+            <tr>
+              <td>本地预览</td>
+              <td>http://localhost:4174/auth.html</td>
+              <td>http://localhost:4174</td>
+            </tr>
+            <tr>
+              <td>独立站示例</td>
+              <td>https://vault.example.com/auth.html</td>
+              <td>https://vault.example.com</td>
+            </tr>
+            <tr>
+              <td>项目 Pages 示例</td>
+              <td>https://whatio.github.io/toolkit-pages/vault/auth.html</td>
+              <td>https://whatio.github.io</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          请替换为实际域名。微软对 localhost
+          的端口有特殊匹配规则，避免重复注册仅端口不同的相同路径。Google
+          的开发来源按实际端口分别登记。正式与测试环境分开注册，生产环境使用 HTTPS。
+        </p>
+        <p>
+          同源子目录共享浏览器存储权限。处理真实凭据前建议使用专用域名、限制发布权限并完成安全审查。Google
+          授权页会加载 Google 的身份服务脚本。
+        </p>
+        <h2 id="microsoft">06　申请 OneDrive 客户端 ID</h2>
+        <ol>
+          <li>
+            使用有应用注册权限的账号登录
+            <a href="https://entra.microsoft.com/">Microsoft Entra 管理中心</a>。进入「Entra ID →
+            应用注册 → 新注册」。如果没有可用租户或没有注册权限，请联系租户管理员。
+          </li>
+          <li>
+            填写名称，例如「轻密 Qingmi」。如需兼容组织账号及个人 Microsoft
+            账号，选择「任何组织目录中的账户和个人 Microsoft 账户」。点击注册。
+          </li>
+          <li>
+            在「身份验证」中添加平台，选择「单页应用程序（SPA）」。填写上表对应的完整回调地址，保留部署子目录和
+            <code>/auth.html</code>，保存配置。
+          </li>
+          <li>
+            打开「API 权限 → 添加权限 → Microsoft Graph → 委托的权限」。搜索并添加
+            <code>Files.ReadWrite.AppFolder</code>。应用还会请求
+            <code>offline_access</code> 用于续期。若组织限制用户同意，按租户要求完成管理员审批。
+          </li>
+          <li>
+            从「概述」复制「应用程序（客户端）ID」。不要复制对象 ID 或租户 ID。当前前端使用授权码和
+            PKCE，无需创建客户端密钥。
+          </li>
+        </ol>
+        <p>
+          微软文档　<a
+            href="https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+            >应用注册</a
+          >
+          · <a href="https://learn.microsoft.com/en-us/entra/identity-platform/reply-url">回调地址</a> ·
+          <a href="https://learn.microsoft.com/en-us/graph/onedrive-sharepoint-appfolder">应用文件夹</a>
+        </p>
+        <h2 id="google">07　申请 Google Drive 客户端 ID</h2>
+        <ol>
+          <li>
+            登录
+            <a href="https://console.cloud.google.com/">Google Cloud 控制台</a
+            >，创建或选择项目。在同一项目的
+            <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com"
+              >Google Drive API 页面</a
+            >点击「启用」。
+          </li>
+          <li>
+            进入
+            <a href="https://console.cloud.google.com/auth/overview">Google Auth Platform</a
+            >。首次使用点「开始使用」，配置品牌、应用名称、支持邮箱和开发者联系方式。面向个人 Google
+            账号时，受众选择「外部」。测试阶段在「受众 → 测试用户」添加要授权的账号。
+          </li>
+          <li>
+            在「数据访问权限」中添加
+            <code>https://www.googleapis.com/auth/drive.appdata</code>，只申请应用数据目录权限。
+          </li>
+          <li>
+            在「客户端 → 创建客户端」选择「Web 应用」。填写名称，在「已获授权的 JavaScript
+            来源」填入上表对应来源，不含路径、末尾斜杠或 <code>auth.html</code>。当前 Google
+            弹窗流程无需填写微软的回调地址。
+          </li>
+          <li>
+            创建后复制以 <code>.apps.googleusercontent.com</code> 结尾的客户端
+            ID。上线前按控制台要求补齐主页、隐私政策、授权域名等，完成发布或所需验证。生产项目不应包含本地开发来源。
+          </li>
+        </ol>
+        <p>
+          Google 文档　<a href="https://developers.google.com/workspace/guides/configure-oauth-consent"
+            >同意屏幕</a
+          >
+          · <a href="https://developers.google.com/workspace/guides/create-credentials">创建客户端</a> ·
+          <a href="https://developers.google.com/workspace/drive/api/guides/appdata">应用数据</a> ·
+          <a
+            href="https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance"
+            >上线要求</a
+          >
+        </p>
+        <h2 id="deploy">08　配置与验收</h2>
+        <h3>给所有用户配置</h3>
+        <p>
+          开发环境在
+          <code>app/vault/.env.local</code> 中填入以下变量并重启开发服务。仅启用一个云盘时可省略另一项。
+        </p>
+        <pre>
+VITE_ONEDRIVE_CLIENT_ID=替换为微软客户端ID
+VITE_GOOGLE_CLIENT_ID=替换为Google客户端ID</pre>
+        <p>
+          GitHub Pages 部署时，在源码仓库「Settings → Secrets and variables → Actions →
+          Variables」选择「New repository variable」，填入同名变量。重新构建和部署后生效。<strong
+            >前端构建变量可以被查看，严禁放入客户端密钥、令牌或密码。</strong
+          >
+        </p>
+        <h3>仅覆盖本机配置</h3>
+        <p>
+          展开「高级设置」，输入公开客户端
+          ID，点「保存设置」。若已连接需先断开。留空保存可恢复站点默认配置。更换应用注册前先导出备份，新应用可能看不到旧应用的数据目录。
+        </p>
+        <h3>验证同步</h3>
+        <p>
+          用测试库新增一条虚构记录，连接云盘。在另一个浏览器配置文件中通过「云盘恢复」打开，修改备注，回到第一台设备点「立即同步」。确认两端一致后再测试断网修改和冲突处理。
+        </p>
+        <h2 id="help">09　常见问题</h2>
+        <h3>点击连接时显示尚未配置</h3>
+        <p>
+          普通用户联系站点维护者。维护者核对构建变量、部署版本和高级设置中的本机覆盖值。不要把个人账号密码填入客户端
+          ID。
+        </p>
+        <h3>出现 redirect_uri_mismatch、AADSTS50011 或来源不匹配</h3>
+        <p>
+          逐字检查协议、域名、路径、大小写和端口。微软确认平台是 SPA，Google 确认使用 Web
+          应用和正确来源。允许授权弹窗，核对测试用户及组织策略。
+        </p>
+        <h3>为什么提示重新连接？</h3>
+        <p>
+          OneDrive 可在同步时自动续期，但<a
+            href="https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens"
+            >微软 SPA 刷新令牌</a
+          >的有效期为 24 小时，轮换不会延长原到期时间。Google 当前使用<a
+            href="https://developers.google.com/identity/oauth2/web/guides/use-token-model"
+            >浏览器令牌模式</a
+          >，过期后需要用户点击。授权撤销或需要验证时，请点「重新连接」。网络暂时中断时，恢复后点「立即同步」。
+        </p>
+        <h3>云盘有文件，却无法打开</h3>
+        <p>
+          核对网盘账号、应用注册、主密码及原设备同步状态。不同根标识的密码库无法直接合并。先保留各版本，切勿直接删除云端快照或清理唯一一份本机数据。
+        </p>
+        <a class="end" href="#top">回到顶部 ↑</a>
+      </main>
+    </div>
+  </body>
+</html>

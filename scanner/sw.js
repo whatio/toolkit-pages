@@ -1,8 +1,8 @@
-const build = 1798439566284
+const build = 1798863253761
 const scope = self.registration.scope
 const prefix = 'toolkit-scanner:' + scope + ':'
 const version = prefix + build
-const files = ["index.html","document.svg","scan.svg","icon-192.png","icon-512.png","manifest.webmanifest","assets/index-CeUU6UEA.css","assets/index-DosIvzse.js","assets/process-BprI5sx3.js","assets/scan.worker-CYi_zf3F.js","assets/src-BTn7-2EW.js"].map((file) => new URL(file, scope).href)
+const files = ["index.html","document.svg","scan.svg","icon-192.png","icon-512.png","manifest.webmanifest","assets/index-CeUU6UEA.css","assets/index-CryNAihc.js","assets/process-Di1h1uK1.js","assets/scan.worker-CYi_zf3F.js","assets/src-5H5aGxJ7.js"].map((file) => new URL(file, scope).href)
 const home = new URL('index.html', scope).href
 
 self.addEventListener('install', (event) => {
